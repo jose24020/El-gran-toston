@@ -305,6 +305,12 @@
     display:inline-block;max-width:100%;background:var(--surface-2);border:1.5px solid var(--yellow);
     font-weight:800;font-size:.88rem;padding:5px 13px;border-radius:999px;
   }
+  .featured-card{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+  @media (min-width:760px){.featured-card{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding:24px}}
+  .featured-card img{width:100%;max-width:100%;height:300px;object-fit:cover;object-position:center;border-radius:18px;display:block}
+  .featured-card h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.08;margin:0 0 8px}
+  .featured-card p{color:var(--muted);margin:0 0 16px;max-width:34rem}
+  .featured-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .menu-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   @media (min-width:860px){.menu-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
   .dish{
@@ -598,6 +604,25 @@
     </div>
   </section>
 
+  <!-- DESTAQUES -->
+  <section id="destaques" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="sec-eyebrow" data-i18n="featEyebrow">Destaques</p>
+      <h2 data-i18n="featTitle">O queridinho da casa</h2>
+      <div class="featured-card">
+        <a id="featuredLink" href="#" target="_blank" rel="noopener"><img id="featuredImg" alt="Parri Tostón" loading="lazy" /></a>
+        <div>
+          <h3 data-i18n="featName">Parri Tostón</h3>
+          <p data-i18n="featDesc">Patacón pisao bem recheado com frango e carne desfiados, abacate, alface e molhos da casa.</p>
+          <div class="featured-actions">
+            <span class="price">R$ 30,00</span>
+            <a id="featuredOrder" class="order-btn" href="https://wa.me/5592985920270" target="_blank" rel="noopener"><span data-i18n="orderBtn">Pedir</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- MENU -->
   <section id="cardapio">
     <div class="wrap">
@@ -823,6 +848,8 @@
       videoEyebrow:"Conheça a casa", videoTitle:"Tudo que tem no El Gran Tostón",
       videoLead:"Aperte o play e veja em poucos segundos os pratos da casa: pepito, enrollado, patacón pisao, hambúrguer, hot dog e arepas.",
       videoP1:"Pepitos e enrollados bem recheados", videoP2:"O famoso patacón pisao, El Gran Tostón", videoP3:"Hambúrgueres, hot dogs, arepas e pastéis",
+      featEyebrow:"Destaques", featTitle:"O queridinho da casa", featName:"Parri Tostón",
+      featDesc:"Patacón pisao bem recheado com frango e carne desfiados, abacate, alface e molhos da casa.",
       menuTitle:"Pepitos, enrollados, tostones e pastéis",
       menuLead:"Comida rápida venezuelana de verdade, com preços na tela. Toque em “Pedir” no prato que você quer e a mensagem chega pronta no nosso WhatsApp.",
       menuNote:"Não achou o que procurava ou quer montar seu pedido? Chame no WhatsApp que a gente combina.",
@@ -888,6 +915,8 @@
       videoEyebrow:"Conoce la casa", videoTitle:"Todo lo que hay en El Gran Tostón",
       videoLead:"Dale play y mira en pocos segundos los platos de la casa: pepito, enrollado, patacón pisao, hamburguesa, hot dog y arepas.",
       videoP1:"Pepitos y enrollados bien rellenos", videoP2:"El famoso patacón pisao, El Gran Tostón", videoP3:"Hamburguesas, hot dogs, arepas y empanadas",
+      featEyebrow:"Destacados", featTitle:"El favorito de la casa", featName:"Parri Tostón",
+      featDesc:"Patacón pisao bien relleno con pollo y carne mechados, aguacate, lechuga y salsas de la casa.",
       menuTitle:"Pepitos, enrollados, tostones y empanadas",
       menuLead:"Comida rápida venezolana de verdad, con los precios en pantalla. Toca “Pedir” en el plato que quieras y el mensaje llega listo a nuestro WhatsApp.",
       menuNote:"¿No encontraste lo que buscabas o quieres armar tu pedido? Escríbenos por WhatsApp y lo coordinamos.",
@@ -1093,6 +1122,13 @@
       html += '</div></div>';
     });
     document.getElementById("menuRoot").innerHTML = html;
+    var feat = MENU[0].items.filter(function(it){ return it.img; })[0];
+    if (feat) {
+      var fimg = document.getElementById("featuredImg");
+      fimg.src = feat.img; fimg.alt = feat.alt[lang];
+      document.getElementById("featuredLink").href = feat.img;
+      document.getElementById("featuredOrder").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(s.msgOrder(feat.name[lang], fmtPrice(feat.price)));
+    }
     document.getElementById("heroImg").alt = s.heroAlt;
     document.getElementById("posterPepitos").alt = s.poster1Alt;
     document.getElementById("posterTostones").alt = s.poster2Alt;
