@@ -228,7 +228,7 @@
   .hero-art{position:relative;align-self:center;min-width:0;max-width:100%}
   .hero-art img{
     width:100%;max-width:100%;height:auto;border-radius:22px;
-    aspect-ratio:565/290;object-fit:cover;object-position:center;
+    height:auto;object-fit:contain;object-position:center;
     box-shadow:0 18px 44px rgba(0,0,0,.38);
   }
   .hero-badge{
@@ -294,7 +294,7 @@
   .cat-head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;margin-bottom:18px}
   .cat-head>*{min-width:0}
   @media (min-width:760px){.cat-head{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px}}
-  .cat-head img{width:100%;max-width:100%;height:190px;object-fit:cover;object-position:center;border-radius:18px;box-shadow:var(--shadow)}
+  .cat-head img{width:100%;max-width:100%;height:auto;object-fit:contain;object-position:center;border-radius:18px;box-shadow:var(--shadow)}
   .cat-placeholder{height:190px;border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff;font-family:"Anton",sans-serif;font-size:2rem;text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(150deg,#5a6ec8,#31449e)}
   .cat-head h3{
     font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
@@ -307,7 +307,7 @@
   }
   .featured-card{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
   @media (min-width:760px){.featured-card{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding:24px}}
-  .featured-card img{width:100%;max-width:100%;height:300px;object-fit:cover;object-position:center;border-radius:18px;display:block}
+  .featured-card img{width:100%;max-width:100%;height:auto;object-fit:contain;object-position:center;border-radius:18px;display:block}
   .featured-card h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.08;margin:0 0 8px}
   .featured-card p{color:var(--muted);margin:0 0 16px;max-width:34rem}
   .featured-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -479,8 +479,8 @@
   /* ---------- Publicidad del día (tipo estado) ---------- */
   .promo-hoje{padding:26px 0 6px}
   .promo-card{background:#0d0d0d;color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28);border:3px solid var(--yellow)}
-  .promo-card img{width:100%;height:260px;object-fit:cover;display:block}
-  @media (min-width:800px){.promo-card{display:grid;grid-template-columns:1fr 1fr}.promo-card img{height:100%;min-height:340px}}
+  .promo-card img{width:100%;height:auto;object-fit:contain;display:block}
+  @media (min-width:800px){.promo-card{display:grid;grid-template-columns:1fr 1fr;align-items:start}.promo-card img{height:auto;min-height:0}}
   .promo-body{padding:22px;text-align:center}
   .promo-eyebrow{color:var(--yellow);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px}
   .promo-title{color:var(--yellow);margin:0 0 4px;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.1}
