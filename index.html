@@ -475,6 +475,23 @@
   .video-points{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-weight:700}
   .video-points li{display:flex;gap:10px;align-items:flex-start}
   .video-points li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow);flex:none;margin-top:7px}
+
+  /* ---------- Publicidad del día (tipo estado) ---------- */
+  .promo-hoje{padding:26px 0 6px}
+  .promo-card{background:#0d0d0d;color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28);border:3px solid var(--yellow)}
+  .promo-card img{width:100%;height:260px;object-fit:cover;display:block}
+  @media (min-width:800px){.promo-card{display:grid;grid-template-columns:1fr 1fr}.promo-card img{height:100%;min-height:340px}}
+  .promo-body{padding:22px;text-align:center}
+  .promo-eyebrow{color:var(--yellow);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px}
+  .promo-title{color:var(--yellow);margin:0 0 4px;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.1}
+  .promo-sub{margin:0 0 14px;font-weight:700}
+  .promo-hours{background:var(--yellow);color:#c80000;font-weight:900;border-radius:14px;padding:10px;margin:0 0 12px;font-size:1.15rem}
+  .promo-feature{background:#c80000;border:2px solid #ffd200;border-radius:16px;padding:12px;margin:0 0 14px}
+  .promo-feature strong{color:#ffe000;display:block;font-size:1.2rem}
+  .promo-feature span{font-weight:800}
+  .promo-list{list-style:none;margin:0 0 14px;padding:0;font-weight:700;line-height:1.55}
+  .promo-list .emp{color:#ffc800}
+  .promo-addr{color:#78ff96;font-weight:800;margin:0 0 16px}
 </style>
 </head>
 <body>
@@ -556,6 +573,17 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack"></div>
   </div>
+
+
+  <!-- PUBLICIDAD DEL DÍA: se muestra solo en días abiertos, hasta medianoche (Manaus) -->
+  <section class="promo-hoje" id="promoHoje" hidden>
+    <div class="wrap">
+      <div class="promo-card">
+        <img id="promoImg" alt="Patacón Pisao Súper Mixto de El Gran Tostón">
+        <div class="promo-body" id="promoBody"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- QUICK ACTIONS -->
   <div class="wrap quick">
@@ -1170,6 +1198,62 @@
     }
   }
 
+
+  /* Publicidad del día, tipo estado de WhatsApp: aparece solo los días que el
+     negocio abre, durante todo el día hasta las 24:00 de Manaus; a medianoche
+     cambia sola al día siguiente y el jueves (cerrado) no se muestra. */
+  function renderPromo(){
+    var sec = document.getElementById("promoHoje");
+    var now = manausNow();
+    var open = OPEN_HOUR[now.day];
+    if (open === null){ sec.hidden = true; return; }
+    var pt = lang === "pt";
+    var dayName = STR[lang].days[now.day];
+    var tomorrowClosed = OPEN_HOUR[(now.day + 1) % 7] === null;
+    var t = pt ? {
+      eyebrow:"★ Destaque de hoje ★",
+      title: dayName + " de sabor venezuelano em Manaus",
+      hours:"HOJE: " + open + "h À MEIA-NOITE",
+      feat:"★ DESTAQUE: SÚPER MIXTO ★",
+      featLine:"Patacón Pisao Súper Mixto — R$ 35",
+      also:"E também:",
+      l1:"Patacón Pisao a partir de R$ 20",
+      l2:"Pepitos e Enrollados a partir de R$ 25",
+      l3:"Empanadas a partir de R$ 7 — por encomenda",
+      closedTomorrow:"Amanhã, quinta, fechado — aproveite hoje!",
+      addr:"R. São Pedro, 19 — Santa Etelvina",
+      btn:"Pedir pelo WhatsApp: (92) 98592-0270",
+      msg:"Olá! Vim pela página do El Gran Tostón e quero pedir o Patacón Pisao Súper Mixto — R$ 35."
+    } : {
+      eyebrow:"★ Destacado de hoy ★",
+      title: dayName + " de sabor venezolano en Manaus",
+      hours:"HOY: " + open + ":00 A MEDIANOCHE",
+      feat:"★ DESTACADO: SÚPER MIXTO ★",
+      featLine:"Patacón Pisao Súper Mixto — R$ 35",
+      also:"Y también:",
+      l1:"Patacón Pisao desde R$ 20",
+      l2:"Pepitos y Enrollados desde R$ 25",
+      l3:"Empanadas desde R$ 7 — por encargo",
+      closedTomorrow:"Mañana, jueves, cerrado — ¡aprovecha hoy!",
+      addr:"R. São Pedro, 19 — Santa Etelvina",
+      btn:"Pedir por WhatsApp: (92) 98592-0270",
+      msg:"¡Hola! Vengo de la página de El Gran Tostón y quiero pedir el Patacón Pisao Súper Mixto — R$ 35."
+    };
+    document.getElementById("promoImg").src = document.getElementById("heroImg").src;
+    document.getElementById("promoBody").innerHTML =
+      '<p class="promo-eyebrow">' + t.eyebrow + '</p>'
+      + '<h2 class="promo-title">EL GRAN TOSTÓN</h2>'
+      + '<p class="promo-sub">' + t.title + '</p>'
+      + '<p class="promo-hours">' + t.hours + '</p>'
+      + '<div class="promo-feature"><strong>' + t.feat + '</strong><span>' + t.featLine + '</span></div>'
+      + '<ul class="promo-list"><li>' + t.also + '</li><li>' + t.l1 + '</li><li>' + t.l2 + '</li><li class="emp">' + t.l3 + '</li>'
+      + (tomorrowClosed ? '<li style="color:#ff6e6e">' + t.closedTomorrow + '</li>' : '')
+      + '</ul>'
+      + '<p class="promo-addr">' + t.addr + '</p>'
+      + '<a class="btn btn-wa" href="https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t.msg) + '" target="_blank" rel="noopener">' + t.btn + '</a>';
+    sec.hidden = false;
+  }
+
   function renderHours(){
     var s = STR[lang];
     var today = manausNow().day;
@@ -1221,6 +1305,7 @@
       if (s[key]) el.textContent = s[key];
     });
     renderStatus();
+    renderPromo();
     renderHours();
     renderMarquee();
     renderWaLinks();
@@ -1231,7 +1316,7 @@
   document.getElementById("langEs").addEventListener("click", function(){ setLang("es"); });
 
   setLang("pt");
-  setInterval(function(){ renderStatus(); renderHours(); }, 60000);
+  setInterval(function(){ renderStatus(); renderPromo(); renderHours(); }, 60000);
 })();
 </script>
 </body>
