@@ -491,6 +491,10 @@
   .promo-feature span{font-weight:800}
   .promo-list{list-style:none;margin:0 0 14px;padding:0;font-weight:700;line-height:1.55}
   .promo-list .emp{color:#ffc800}
+  .promo-combos{text-align:left;margin:0 0 14px;line-height:1.5;font-weight:700}
+  .promo-combos h3{color:#ffe000;margin:14px 0 4px;font-size:1.05rem}
+  .promo-combos h4{color:#ffc800;margin:10px 0 2px;font-size:.95rem}
+  .promo-combos ul{list-style:none;margin:0;padding:0}
   .promo-addr{color:#78ff96;font-weight:800;margin:0 0 16px}
 </style>
 </head>
@@ -1220,9 +1224,11 @@
       l1:"Patacón Pisao a partir de R$ 20",
       l2:"Pepitos e Enrollados a partir de R$ 25",
       l3:"Empanadas a partir de R$ 7 — por encomenda",
-      c1:"🍔 Combos de hambúrguer: normal R$ 45–120 · especial R$ 70–180",
-      c2:"🍔🌭 Combo misto hambúrguer/kikão: R$ 48–120",
-      c3:"🌭 Combos de kikão: normal R$ 35–60 · especial R$ 70–120",
+      combos:[
+        ["🍔 COMBOS DE HAMBÚRGUER",[["HAMBÚRGUERES NORMAIS",["COMBO 1: 4 hambúrgueres + 1 porção pequena de batata frita — R$ 45","COMBO 2: 6 hambúrgueres + 1 porção grande de batata frita — R$ 70","COMBO 3: 8 hambúrgueres + 1 porção grande de batata frita + 1 refrigerante PET de 1,5 L — R$ 95","COMBO 4: 10 hambúrgueres + 1 porção grande de batata frita + 1 Coca-Cola de 1,5 L — R$ 120"]],["HAMBÚRGUERES ESPECIAIS",["COMBO 5: 4 hambúrgueres especiais + 1 porção pequena de batata frita — R$ 70","COMBO 6: 6 hambúrgueres especiais + 1 porção grande de batata frita + 1 refrigerante PET de 1,5 L — R$ 100","COMBO 7: 8 hambúrgueres especiais + 1 porção grande de batata frita + 1 refrigerante PET de 1,5 L — R$ 140","COMBO 8: 10 hambúrgueres especiais + 1 porção grande de batata frita + 1 Coca-Cola de 1,5 L — R$ 180"]]]],
+        ["🍔🌭 COMBOS MISTOS",[["",["COMBO 1: 2 hambúrgueres + 4 kikões normais + 1 porção de batata frita OU 1 refrigerante de 1,5 L — R$ 48","COMBO 2: 4 hambúrgueres + 4 kikões normais + 1 porção de batata frita OU 1 refrigerante de 1,5 L — R$ 70","COMBO 3: 2 hambúrgueres especiais + 4 kikões normais + 1 porção de batata frita OU 1 refrigerante de 1,5 L — R$ 60","COMBO 4: 4 hambúrgueres especiais + 4 kikões especiais + 1 porção de batata frita + 1 Coca-Cola de 1,5 L — R$ 120"]]]],
+        ["🌭 COMBOS DE KIKÃO",[["KIKÃO NORMAL",["COMBO 1: 6 kikões normais + 1 porção pequena de batata frita — R$ 35","COMBO 2: 8 kikões normais + 1 porção pequena de batata frita — R$ 46","COMBO 3: 10 kikões normais + 1 porção grande de batata frita OU 1 refrigerante PET de 1,5 L — R$ 60"]],["KIKÃO ESPECIAL",["COMBO 4: 6 kikões especiais + 1 porção de batata frita — R$ 70","COMBO 5: 8 kikões especiais + 1 porção grande de batata frita OU 1 refrigerante PET de 1,5 L — R$ 90","COMBO 6: 10 kikões especiais + 1 porção grande de batata frita + 1 Coca-Cola de 1,5 L — R$ 120"]]]]
+      ],
       c4:"🥟 Combo de empanadas por encomenda: 10+ unidades + Coca-Cola 1,5L — R$ 80",
       closedTomorrow:"Amanhã, quinta, fechado — aproveite hoje!",
       addr:"R. São Pedro, 19 — Santa Etelvina",
@@ -1238,15 +1244,22 @@
       l1:"Patacón Pisao desde R$ 20",
       l2:"Pepitos y Enrollados desde R$ 25",
       l3:"Empanadas desde R$ 7 — por encargo",
-      c1:"🍔 Combos de hamburguesa: normal R$ 45–120 · especial R$ 70–180",
-      c2:"🍔🌭 Combo mixto hamburguesa/kikão: R$ 48–120",
-      c3:"🌭 Combos de kikão: normal R$ 35–60 · especial R$ 70–120",
+      combos:[
+        ["🍔 COMBOS DE HAMBURGUESAS",[["HAMBURGUESAS NORMALES",["COMBO 1: 4 hamburguesas + 1 ración pequeña de papas fritas — R$ 45","COMBO 2: 6 hamburguesas + 1 ración grande de papas fritas — R$ 70","COMBO 3: 8 hamburguesas + 1 ración grande de papas fritas + 1 refresco PET de 1,5 L — R$ 95","COMBO 4: 10 hamburguesas + 1 ración grande de papas fritas + 1 Coca-Cola de 1,5 L — R$ 120"]],["HAMBURGUESAS ESPECIALES",["COMBO 5: 4 hamburguesas especiales + 1 ración pequeña de papas fritas — R$ 70","COMBO 6: 6 hamburguesas especiales + 1 ración grande de papas fritas + 1 refresco PET de 1,5 L — R$ 100","COMBO 7: 8 hamburguesas especiales + 1 ración grande de papas fritas + 1 refresco PET de 1,5 L — R$ 140","COMBO 8: 10 hamburguesas especiales + 1 ración grande de papas fritas + 1 Coca-Cola de 1,5 L — R$ 180"]]]],
+        ["🍔🌭 COMBOS MIXTOS",[["",["COMBO 1: 2 hamburguesas + 4 kikões normales + 1 ración de papas fritas O 1 refresco de 1,5 L — R$ 48","COMBO 2: 4 hamburguesas + 4 kikões normales + 1 ración de papas fritas O 1 refresco de 1,5 L — R$ 70","COMBO 3: 2 hamburguesas especiales + 4 kikões normales + 1 ración de papas fritas O 1 refresco de 1,5 L — R$ 60","COMBO 4: 4 hamburguesas especiales + 4 kikões especiales + 1 ración de papas fritas + 1 Coca-Cola de 1,5 L — R$ 120"]]]],
+        ["🌭 COMBOS DE KIKÃO",[["KIKÃO NORMAL",["COMBO 1: 6 kikões normales + 1 ración pequeña de papas fritas — R$ 35","COMBO 2: 8 kikões normales + 1 ración pequeña de papas fritas — R$ 46","COMBO 3: 10 kikões normales + 1 ración grande de papas fritas O 1 refresco PET de 1,5 L — R$ 60"]],["KIKÃO ESPECIAL",["COMBO 4: 6 kikões especiales + 1 ración de papas fritas — R$ 70","COMBO 5: 8 kikões especiales + 1 ración grande de papas fritas O 1 refresco PET de 1,5 L — R$ 90","COMBO 6: 10 kikões especiales + 1 ración grande de papas fritas + 1 Coca-Cola de 1,5 L — R$ 120"]]]]
+      ],
       c4:"🥟 Combo de empanadas por encargo: 10+ unidades + Coca-Cola 1,5L — R$ 80",
       closedTomorrow:"Mañana, jueves, cerrado — ¡aprovecha hoy!",
       addr:"R. São Pedro, 19 — Santa Etelvina",
       btn:"Pedir por WhatsApp: (92) 98592-0270",
       msg:"¡Hola! Vengo de la página de El Gran Tostón y quiero pedir el Patacón Pisao Súper Mixto — R$ 35."
     };
+    var combosHtml = '<div class="promo-combos">' + t.combos.map(function(sec){
+      return '<h3>' + sec[0] + '</h3>' + sec[1].map(function(sub){
+        return (sub[0] ? '<h4>' + sub[0] + '</h4>' : '') + '<ul>' + sub[1].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      }).join('');
+    }).join('') + '</div>';
     document.getElementById("promoImg").src = document.getElementById("heroImg").src;
     document.getElementById("promoBody").innerHTML =
       '<p class="promo-eyebrow">' + t.eyebrow + '</p>'
@@ -1254,9 +1267,9 @@
       + '<p class="promo-sub">' + t.title + '</p>'
       + '<p class="promo-hours">' + t.hours + '</p>'
       + '<div class="promo-feature"><strong>' + t.feat + '</strong><span>' + t.featLine + '</span></div>'
-      + '<ul class="promo-list"><li>' + t.also + '</li><li>' + t.l1 + '</li><li>' + t.l2 + '</li><li class="emp">' + t.l3 + '</li><li>' + t.c1 + '</li><li>' + t.c2 + '</li><li>' + t.c3 + '</li><li class="emp">' + t.c4 + '</li>'
+      + '<ul class="promo-list"><li>' + t.also + '</li><li>' + t.l1 + '</li><li>' + t.l2 + '</li><li class="emp">' + t.l3 + '</li><li class="emp">' + t.c4 + '</li>'
       + (tomorrowClosed ? '<li style="color:#ff6e6e">' + t.closedTomorrow + '</li>' : '')
-      + '</ul>'
+      + '</ul>' + combosHtml
       + '<p class="promo-addr">' + t.addr + '</p>'
       + '<a class="btn btn-wa" href="https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t.msg) + '" target="_blank" rel="noopener">' + t.btn + '</a>';
     sec.hidden = false;
