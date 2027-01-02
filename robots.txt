@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jose24020.github.io/El-gran-toston/sitemap.xml
